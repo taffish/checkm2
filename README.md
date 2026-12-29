@@ -1,40 +1,28 @@
-# taf-checkm2
+# CheckM2
 
-`taf-checkm2` packages CheckM2 `1.1.0`, a machine-learning tool for estimating
-microbial genome-bin completeness and contamination. It is useful for MAGs,
-SAGs, and isolate genomes after assembly/binning.
+CheckM2 estimates the completeness and contamination of microbial genome bins.
 
-This image packages the CheckM2 runtime, models, bundled upstream testrun
-genomes, DIAMOND, Prodigal, TensorFlow, LightGBM, scikit-learn, NumPy, SciPy,
-Pandas, and Python. It intentionally does **not** bundle the production
-CheckM2 DIAMOND reference database.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-## Package Identity
+**TAFFISH Tool** · `checkm2` · `1.1.0-r1` · [Upstream](https://github.com/chklovski/CheckM2) · [TAFFISH Hub](https://taffish.github.io/en/apps/checkm2/1.1.0-r1/)
 
-- name: `checkm2`
-- command: `taf-checkm2`
-- TAFFISH version: `1.1.0-r1`
-- kind: `tool`
-- container: `ghcr.io/taffish/checkm2:1.1.0-r1`
-- native platform: `linux/amd64`
-- upstream: CheckM2 `1.1.0`
-- upstream runtime version: `checkm2 --version` prints `1.1.0`
+**[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-```sh
-taf install checkm2
-```
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-Then run:
+Container platforms: `linux/amd64`.
 
 ```sh
-taf-checkm2 --help
-taf-checkm2 -- --help
-taf-checkm2 checkm2 --help
+taf update
+taf install checkm2 1.1.0-r1
 ```
 
-## Database Boundary
+## Data and Databases
+
+<details>
+<summary>Database Boundary</summary>
 
 Real CheckM2 prediction requires a compatible CheckM2 DIAMOND database. The
 database is large, versioned scientific data and belongs in a persistent
@@ -64,7 +52,21 @@ database path into the package installation directory inside the container.
 For reproducible runs, pass the database explicitly to `predict` or `testrun`
 with `--database_path`.
 
-## Common Usage
+</details>
+
+## Quick Start
+
+Run in a directory containing `bin1.fna`, `bin2.fna` and `bin3.fasta.gz`. The compatible version 3 DIAMOND database must already exist at `checkm2-db/CheckM2_database/uniref100.KO.1.dmnd`.
+
+```sh
+taf-checkm2-v1.1.0-r1 checkm2 predict  --input bin1.fna bin2.fna bin3.fasta.gz  --output-directory checkm2-out  --database_path "$PWD/checkm2-db/CheckM2_database/uniref100.KO.1.dmnd"  --threads 8
+```
+
+Read `checkm2-out/quality_report.tsv` for the completeness and contamination estimates and `checkm2-out/checkm2.log` for diagnostics.
+
+## Usage
+
+### Common Usage
 
 Predict genome-bin quality from a directory of bins:
 
@@ -106,7 +108,7 @@ taf-checkm2 checkm2 predict \
   --threads 8
 ```
 
-## Wrapper and Command Mode
+### Wrapper and Command Mode
 
 `taf-checkm2 --help` shows the TAFFISH help in `docs/help.md`.
 
@@ -129,7 +131,17 @@ Do not write `taf-checkm2 predict ...` directly. With TAFFISH command mode,
 `predict` would be treated as a container executable, while CheckM2 expects
 `predict` to be a subcommand of `checkm2`.
 
-## Outputs
+### TAFFISH help
+
+```sh
+taf-checkm2-v1.1.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/checkm2/1.1.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Outputs
 
 The main output is:
 
@@ -141,7 +153,57 @@ The main output is:
 Use `--force` if you want CheckM2 to overwrite a non-empty output directory.
 Use `--lowmem` to reduce DIAMOND memory use at the cost of runtime.
 
-## Container Contents
+## Technical Details
+
+Release: [v1.1.0-r1](https://github.com/taffish/checkm2/tree/v1.1.0-r1) · [Package manifest](https://github.com/taffish/checkm2/blob/abbf8b898821188f3ecf9226e727e1980953106f/taffish.toml) · Image: `ghcr.io/taffish/checkm2:1.1.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`taf-checkm2` packages CheckM2 `1.1.0`, a machine-learning tool for estimating
+microbial genome-bin completeness and contamination. It is useful for MAGs,
+SAGs, and isolate genomes after assembly/binning.
+
+This image packages the CheckM2 runtime, models, bundled upstream testrun
+genomes, DIAMOND, Prodigal, TensorFlow, LightGBM, scikit-learn, NumPy, SciPy,
+Pandas, and Python. It intentionally does **not** bundle the production
+CheckM2 DIAMOND reference database.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- name: `checkm2`
+- command: `taf-checkm2`
+- TAFFISH version: `1.1.0-r1`
+- kind: `tool`
+- container: `ghcr.io/taffish/checkm2:1.1.0-r1`
+- native platform: `linux/amd64`
+- upstream: CheckM2 `1.1.0`
+- upstream runtime version: `checkm2 --version` prints `1.1.0`
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+```sh
+taf install checkm2
+```
+
+Then run:
+
+```sh
+taf-checkm2 --help
+taf-checkm2 -- --help
+taf-checkm2 checkm2 --help
+```
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
 
 The image includes:
 
@@ -154,7 +216,10 @@ The image includes:
 - CheckM2 upstream models, metadata, checksum files, and testrun genomes
 - upstream README, changelog, and GPL-3.0 license text under `/opt/checkm2`
 
-## Platform
+</details>
+
+<details>
+<summary>Platform</summary>
 
 This app is native `linux/amd64` only. During packaging, the same conda
 environment could be solved on `linux/amd64`, but `tensorflow=2.17` was not
@@ -165,7 +230,10 @@ args so arm64 hosts can run the image through amd64 emulation when Docker or
 Podman supports it. This is not native arm64 support. Apptainer availability
 depends on the local site/runtime support for the amd64 image.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 This app is a CheckM2 runtime, not a genome binning workflow. It does not run
 assembly, binning, CheckM1, GTDB-Tk, QUAST, taxonomic classification, coverage
@@ -181,7 +249,15 @@ bundled testrun checksums, DIAMOND and Prodigal versions, and the
 missing-database boundary. They do not validate biological prediction accuracy
 on a production database.
 
-## Upstream and Citation
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0.
+
+### Upstream and Citation
 
 - upstream repository: https://github.com/chklovski/CheckM2
 - upstream release: https://github.com/chklovski/CheckM2/releases/tag/1.1.0
@@ -192,3 +268,7 @@ on a production database.
 
 The TAFFISH app files are Apache-2.0. Upstream CheckM2 is GPL-3.0; the upstream
 license text is preserved in the container.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
