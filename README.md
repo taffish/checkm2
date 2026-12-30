@@ -8,6 +8,10 @@ CheckM2 estimates the completeness and contamination of microbial genome bins.
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+CheckM2 1.1.0 provides `checkm2` for genome quality estimates. The required CheckM2 DIAMOND database v3 is separate, and the built-in database downloader needs network access.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
