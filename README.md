@@ -2,9 +2,14 @@
 
 CheckM2 estimates the completeness and contamination of microbial genome bins.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+CheckM2 is developed by the [CheckM2 project](https://github.com/chklovski/CheckM2). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `checkm2` · `1.1.0-r1` · [Upstream](https://github.com/chklovski/CheckM2) · [TAFFISH Hub](https://taffish.github.io/en/apps/checkm2/1.1.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `checkm2` · `1.1.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/checkm2/1.1.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/checkm2) and [GHCR](https://github.com/taffish/checkm2/pkgs/container/checkm2).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
